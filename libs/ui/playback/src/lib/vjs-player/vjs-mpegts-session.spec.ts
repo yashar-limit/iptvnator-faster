@@ -62,8 +62,7 @@ describe('VjsMpegTsSession', () => {
             },
             {
                 enableWorker: true,
-                enableStashBuffer: true,
-                stashInitialSize: 4 * 1024 * 1024,
+                enableStashBuffer: false,
             }
         );
         expect(mpegTsPlayer.attachMediaElement).toHaveBeenCalledWith(video);

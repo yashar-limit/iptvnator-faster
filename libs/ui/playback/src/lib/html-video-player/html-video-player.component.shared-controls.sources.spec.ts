@@ -114,8 +114,7 @@ describe('HtmlVideoPlayerComponent shared controls sources', () => {
                 },
                 {
                     enableWorker: true,
-                    enableStashBuffer: true,
-                    stashInitialSize: 4 * 1024 * 1024,
+                    enableStashBuffer: false,
                 }
             );
         }
