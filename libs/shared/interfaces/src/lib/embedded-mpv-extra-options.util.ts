@@ -46,9 +46,9 @@ export const EMBEDDED_MPV_FORBIDDEN_OPTION_KEYS: readonly string[] = [
  */
 export const EMBEDDED_MPV_NETWORK_DEFAULT_OPTIONS: readonly string[] = [
     'network-timeout=20',
-    'cache=20480',
-    'demuxer-max-bytes=20480KiB',
-    'demuxer-max-back-bytes=10MiB',
+    'hwdec=auto-safe',
+    'demuxer-max-bytes=150MiB',
+    'demuxer-max-back-bytes=50MiB',
     'demuxer-lavf-o=reconnect=1,reconnect_delay_max=10',
 ];
 
