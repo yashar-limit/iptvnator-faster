@@ -89,6 +89,27 @@ if (
     app.commandLine.appendSwitch('ozone-platform', 'x11');
 }
 
+// Chromium on Linux does not enable VAAPI video decode by default, so
+// Full HD IPTV streams are decoded on the CPU in the web players and the
+// renderer saturates (frozen picture, stalled audio). Enable the GL
+// VAAPI decode path; mpv/ffmpeg already benefit from the same hardware.
+// Opt out with IPTVNATOR_DISABLE_VAAPI=1 on broken drivers.
+if (
+    process.platform === 'linux' &&
+    process.env.IPTVNATOR_DISABLE_VAAPI !== '1'
+) {
+    const features = app.commandLine
+        .getSwitchValue('enable-features')
+        .split(',')
+        .filter(Boolean);
+    if (!features.includes('VaapiVideoDecodeLinuxGL')) {
+        app.commandLine.appendSwitch(
+            'enable-features',
+            [...features, 'VaapiVideoDecodeLinuxGL'].join(',')
+        );
+    }
+}
+
 // The frame-copy embedded MPV engine must be decided before the main window
 // exists: it relaxes the window sandbox for the preload frame pump, and
 // webPreferences are fixed at window creation. The Settings toggle persists
