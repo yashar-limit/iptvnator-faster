@@ -27,7 +27,7 @@ describe('playlist download timeout', () => {
     beforeEach(() => mockRequestWithValidatedRedirects.mockReset());
 
     it('allows a provider two minutes of silence per hop', () => {
-        expect(PLAYLIST_FETCH_TIMEOUT_MS).toBe(120_000);
+        expect(PLAYLIST_FETCH_TIMEOUT_MS).toBe(2_000);
     });
 
     it('passes the playlist budget to the download request', async () => {

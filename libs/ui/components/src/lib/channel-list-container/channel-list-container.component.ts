@@ -116,7 +116,7 @@ function mapChannelsByFirstUrl(channels: Channel[]): Map<string, Channel> {
     return channelsByUrl;
 }
 
-const EPG_AVAILABILITY_REFRESH_DEBOUNCE_MS = 2000;
+const EPG_AVAILABILITY_REFRESH_DEBOUNCE_MS = 0;
 
 /** Full refreshes that retry a metadata read which found nothing. */
 const EPG_METADATA_RETRIES = 3;

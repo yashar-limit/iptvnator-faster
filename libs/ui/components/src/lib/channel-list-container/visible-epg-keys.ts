@@ -26,7 +26,7 @@ export function isVisibleRowsEpgEnabled(): boolean {
 }
 
 /** Rows settle for this long before their programmes are requested. */
-export const VISIBLE_EPG_FETCH_DEBOUNCE_MS = 120;
+export const VISIBLE_EPG_FETCH_DEBOUNCE_MS = 0;
 /** Past this many entries a merge keeps only the rows on screen. */
 export const VISIBLE_EPG_MAP_LIMIT = 2_000;
 
