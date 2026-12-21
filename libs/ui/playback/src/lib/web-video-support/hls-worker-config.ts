@@ -6,6 +6,22 @@ import Hls, { type HlsConfig } from 'hls.js';
 const INLINE_TRANSMUX_KEY = 'iptvnator.hlsInlineTransmux';
 
 /**
+ * Buffer tuning applied on every origin (the worker is http(s)-only, the
+ * buffering must not be). hls.js defaults hold 30 s / 60 MB and chase the
+ * live edge from 3 segments: at Full HD bitrates a single jittery segment
+ * drains that and the picture freezes. Double the forward buffer and keep
+ * a deeper live-edge cushion; the back buffer is trimmed so memory stays
+ * bounded on long-running live sessions.
+ */
+const BUFFER_CONFIG: Partial<HlsConfig> = {
+    maxBufferLength: 60,
+    maxMaxBufferLength: 180,
+    maxBufferSize: 120_000_000,
+    backBufferLength: 30,
+    liveSyncDurationCount: 5,
+};
+
+/**
  * hls.js's ESM build demuxes MPEG-TS off the UI thread only when it is given
  * its worker script (copied to `assets/` by apps/web/project.json); without it
  * every segment is transmuxed on the main thread. hls.js resolves `workerPath`
@@ -21,14 +37,14 @@ export function hlsWorkerConfig(
     storage: Pick<Storage, 'getItem'> | undefined = safeLocalStorage()
 ): Partial<HlsConfig> {
     if (!doc || !protocol || !/^https?:$/.test(protocol)) {
-        return {};
+        return { ...BUFFER_CONFIG };
     }
     if (storage?.getItem(INLINE_TRANSMUX_KEY) === '1') {
-        return {};
+        return { ...BUFFER_CONFIG };
     }
     const url = new URL('assets/hls.worker.js', doc.baseURI);
     url.searchParams.set('v', Hls.version);
-    return { workerPath: url.href };
+    return { ...BUFFER_CONFIG, workerPath: url.href };
 }
 
 function safeLocalStorage(): Pick<Storage, 'getItem'> | undefined {

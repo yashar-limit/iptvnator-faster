@@ -1,4 +1,5 @@
 import mpegts from 'mpegts.js';
+import { MPEGTS_PLAYER_CONFIG } from '../web-video-support/mpegts-player-config';
 import {
     InlinePlaybackPlayer,
     type PlaybackDiagnostic,
@@ -46,11 +47,14 @@ export class VjsMpegTsSession {
     start(url: string, video: HTMLVideoElement): void {
         this.destroy();
         const isLive = this.config.isLive();
-        const engine = mpegts.createPlayer({
-            type: 'mpegts',
-            isLive,
-            url,
-        });
+        const engine = mpegts.createPlayer(
+            {
+                type: 'mpegts',
+                isLive,
+                url,
+            },
+            MPEGTS_PLAYER_CONFIG
+        );
         this.engine = engine;
         this.video = video;
         this.errorListener = (

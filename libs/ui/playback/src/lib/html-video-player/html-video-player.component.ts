@@ -19,6 +19,7 @@ import {
 import Hls, { type ErrorData, type ManifestParsedData } from 'hls.js';
 import mpegts from 'mpegts.js';
 import { hlsWorkerConfig } from '../web-video-support/hls-worker-config';
+import { MPEGTS_PLAYER_CONFIG } from '../web-video-support/mpegts-player-config';
 import { type Channel, createDevLogger } from '@iptvnator/shared/interfaces';
 import { releaseVideoPictureInPicture } from '../player-controls/web-video-picture-in-picture-lifecycle';
 import {
@@ -246,11 +247,14 @@ export class HtmlVideoPlayerComponent implements OnInit, OnChanges, OnDestroy {
                     channel.name,
                     url
                 );
-                this.mpegtsPlayer = mpegts.createPlayer({
-                    type: 'mpegts',
-                    isLive: this.isLive(),
-                    url: url,
-                });
+                this.mpegtsPlayer = mpegts.createPlayer(
+                    {
+                        type: 'mpegts',
+                        isLive: this.isLive(),
+                        url: url,
+                    },
+                    MPEGTS_PLAYER_CONFIG
+                );
                 this.mpegtsPlayer.attachMediaElement(
                     this.videoPlayer.nativeElement
                 );

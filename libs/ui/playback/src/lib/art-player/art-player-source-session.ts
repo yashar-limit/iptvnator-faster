@@ -18,6 +18,7 @@ import {
 } from '@iptvnator/playback/util/hls-diagnostics';
 import { isBrowserMediaTypeSupported } from '../web-video-support/browser-media-type-support';
 import { hlsWorkerConfig } from '../web-video-support/hls-worker-config';
+import { MPEGTS_PLAYER_CONFIG } from '../web-video-support/mpegts-player-config';
 import type { WebVideoControlsAdapter } from '../player-controls';
 import type { ShakaModuleLoader } from '../shaka-engine/shaka-module.types';
 import { ShakaVideoSession } from '../shaka-engine/shaka-video-session';
@@ -186,11 +187,14 @@ export class ArtPlayerSourceSession {
         if (!mpegts.isSupported()) {
             return;
         }
-        const engine = mpegts.createPlayer({
-            type: 'mpegts',
-            isLive: this.config.sharedControls ? this.config.isLive() : true,
-            url,
-        });
+        const engine = mpegts.createPlayer(
+            {
+                type: 'mpegts',
+                isLive: this.config.sharedControls ? this.config.isLive() : true,
+                url,
+            },
+            MPEGTS_PLAYER_CONFIG
+        );
         this.mpegTsPlayer = engine;
         this.mpegTsErrorListener = (type, details, info) => {
             if (this.destroyed || this.mpegTsPlayer !== engine) {

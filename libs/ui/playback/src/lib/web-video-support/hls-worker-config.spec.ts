@@ -3,6 +3,13 @@ import { hlsWorkerConfig } from './hls-worker-config';
 
 describe('hlsWorkerConfig', () => {
     const noOptOut = { getItem: () => null };
+    const bufferConfig = {
+        maxBufferLength: 60,
+        maxMaxBufferLength: 180,
+        maxBufferSize: 120_000_000,
+        backBufferLength: 30,
+        liveSyncDurationCount: 5,
+    };
 
     it('points hls.js at its worker from the base href, versioned with the bundle', () => {
         expect(
@@ -12,6 +19,7 @@ describe('hlsWorkerConfig', () => {
                 noOptOut
             )
         ).toEqual({
+            ...bufferConfig,
             workerPath: `http://127.0.0.1:43330/assets/hls.worker.js?v=${Hls.version}`,
         });
         expect(
@@ -21,6 +29,7 @@ describe('hlsWorkerConfig', () => {
                 noOptOut
             )
         ).toEqual({
+            ...bufferConfig,
             workerPath: `https://tv.example/app/assets/hls.worker.js?v=${Hls.version}`,
         });
     });
@@ -28,10 +37,10 @@ describe('hlsWorkerConfig', () => {
     it('keeps the inline path outside http(s), as in Electron', () => {
         expect(
             hlsWorkerConfig({ baseURI: 'file:///app/' }, 'file:', noOptOut)
-        ).toEqual({});
+        ).toEqual(bufferConfig);
         expect(
             hlsWorkerConfig({ baseURI: 'app://iptvnator/' }, 'app:', noOptOut)
-        ).toEqual({});
+        ).toEqual(bufferConfig);
     });
 
     it('keeps the inline path when the opt-out is set', () => {
@@ -40,6 +49,6 @@ describe('hlsWorkerConfig', () => {
                 getItem: (key: string) =>
                     key === 'iptvnator.hlsInlineTransmux' ? '1' : null,
             })
-        ).toEqual({});
+        ).toEqual(bufferConfig);
     });
 });

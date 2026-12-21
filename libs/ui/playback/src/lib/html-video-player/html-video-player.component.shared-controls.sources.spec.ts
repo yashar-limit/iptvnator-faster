@@ -106,11 +106,18 @@ describe('HtmlVideoPlayerComponent shared controls sources', () => {
                 isLive,
             });
 
-            expect(mpegTsCreatePlayer).toHaveBeenCalledWith({
-                type: 'mpegts',
-                isLive,
-                url: 'https://example.test/raw.ts',
-            });
+            expect(mpegTsCreatePlayer).toHaveBeenCalledWith(
+                {
+                    type: 'mpegts',
+                    isLive,
+                    url: 'https://example.test/raw.ts',
+                },
+                {
+                    enableWorker: true,
+                    enableStashBuffer: true,
+                    stashInitialSize: 4 * 1024 * 1024,
+                }
+            );
         }
     );
 
