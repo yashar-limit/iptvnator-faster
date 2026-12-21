@@ -79,7 +79,7 @@ describe('embedded MPV extra options', () => {
         const lavf = EMBEDDED_MPV_NETWORK_DEFAULT_OPTIONS.find((option) =>
             option.startsWith('demuxer-lavf-o=')
         );
-        expect(lavf).toBe('demuxer-lavf-o=reconnect=1,reconnect_delay_max=10');
+        expect(lavf).toBe('demuxer-lavf-o=reconnect=1,reconnect_delay_max=5');
         expect(EMBEDDED_MPV_NETWORK_DEFAULT_OPTIONS.join('\n')).not.toMatch(
             /reconnect_streamed/
         );
@@ -88,7 +88,7 @@ describe('embedded MPV extra options', () => {
     it('keeps the user override after the default it replaces', () => {
         const options =
             resolveEmbeddedMpvSessionOptionArguments('network-timeout=3');
-        expect(options.indexOf('network-timeout=20')).toBeLessThan(
+        expect(options.indexOf('network-timeout=10')).toBeLessThan(
             options.indexOf('network-timeout=3')
         );
     });

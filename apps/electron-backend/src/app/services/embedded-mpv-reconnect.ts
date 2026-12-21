@@ -50,8 +50,8 @@ import { isEmbeddedMpvSessionGoneError } from './embedded-mpv-session-errors';
  */
 
 export const EMBEDDED_MPV_RECONNECT_MAX_ATTEMPTS = 6;
-export const EMBEDDED_MPV_RECONNECT_BASE_DELAY_MS = 500;
-export const EMBEDDED_MPV_RECONNECT_MAX_DELAY_MS = 5000;
+export const EMBEDDED_MPV_RECONNECT_BASE_DELAY_MS = 2_000;
+export const EMBEDDED_MPV_RECONNECT_MAX_DELAY_MS = 30_000;
 export const EMBEDDED_MPV_RECONNECT_STABLE_PLAYBACK_MS = 30_000;
 /**
  * A VOD EOF is the end of the file when less than this much remained

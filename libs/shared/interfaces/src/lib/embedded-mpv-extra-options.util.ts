@@ -45,11 +45,8 @@ export const EMBEDDED_MPV_FORBIDDEN_OPTION_KEYS: readonly string[] = [
  * re-requested — live HLS then stalls or never starts.
  */
 export const EMBEDDED_MPV_NETWORK_DEFAULT_OPTIONS: readonly string[] = [
-    'network-timeout=20',
-    'hwdec=auto-safe',
-    'demuxer-max-bytes=150MiB',
-    'demuxer-max-back-bytes=50MiB',
-    'demuxer-lavf-o=reconnect=1,reconnect_delay_max=10',
+    'network-timeout=10',
+    'demuxer-lavf-o=reconnect=1,reconnect_delay_max=5',
 ];
 
 export interface EmbeddedMpvExtraOptionsValidationErrors {
